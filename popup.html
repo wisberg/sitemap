@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sitemap</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img id="site-favicon" class="site-favicon" src="assets/icon128.png" alt="Site icon" />
+      <div class="header__meta">
+        <h1 class="title">
+          <img class="title__logo" src="sitemap_logo.png" alt="Sitemap" />
+        </h1>
+        <p id="site-host" class="host">Scanning current tab…</p>
+        <p id="site-title" class="page-title"></p>
+      </div>
+    </header>
+    <main>
+      <div id="loading-overlay" class="loading-overlay loading-overlay--hidden">
+        <div class="spinner" role="status" aria-live="polite" aria-label="Scanning site"></div>
+        <p class="loading-text">Scanning current tab…</p>
+      </div>
+      <div id="overview-view" class="view view--active">
+        <section id="site-logo-section" class="site-logo-section">
+          <h2 class="section-title">Site Logo</h2>
+          <div class="site-logo-container">
+            <a id="site-logo-link" class="site-logo-link" href="#" target="_blank" rel="noreferrer noopener">
+              <img id="site-logo-image" class="site-logo-image" src="assets/icon128.png" alt="Site logo" />
+            </a>
+            <p id="site-logo-placeholder" class="detail-placeholder site-logo-placeholder">No logo detected.</p>
+          </div>
+        </section>
+        <section>
+          <h2 class="section-title">Site Icons</h2>
+          <div id="favicon-strip" class="favicon-strip"></div>
+        </section>
+        <section>
+          <h2 class="section-title">Technology Stack</h2>
+          <div id="tech-sections" class="section-list"></div>
+        </section>
+        <section>
+          <h2 class="section-title">Analytics &amp; Tracking</h2>
+          <ul id="analytics-list" class="item-list"></ul>
+        </section>
+        <section>
+          <h2 class="section-title">Marketing &amp; Personalization</h2>
+          <ul id="marketing-list" class="item-list"></ul>
+        </section>
+        <section>
+          <h2 class="section-title">Social Profiles</h2>
+          <div id="social-profiles" class="social-profiles">
+            <p class="detail-placeholder">Scanning for social profiles…</p>
+          </div>
+        </section>
+        <section>
+          <h2 class="section-title">Social Sharing Preview</h2>
+          <button id="social-preview-button" class="summary-card summary-card--social" type="button">
+            <span class="summary-card__icon" aria-hidden="true">📣</span>
+            <span class="summary-card__body">
+              <span class="summary-card__title">Open Preview</span>
+              <span id="social-preview-meta" class="summary-card__meta">Gathering meta tags…</span>
+            </span>
+          </button>
+        </section>
+        <section>
+          <h2 class="section-title">Sitemap Explorer</h2>
+          <button id="sitemap-button" class="summary-card summary-card--sitemap" type="button">
+            <span class="summary-card__icon" aria-hidden="true">🗺️</span>
+            <span class="summary-card__body">
+              <span class="summary-card__title">Explore Sitemap</span>
+              <span id="sitemap-summary-meta" class="summary-card__meta">Scanning sitemap…</span>
+            </span>
+          </button>
+        </section>
+        <section>
+          <h2 class="section-title">Links</h2>
+          <button id="links-button" class="summary-card summary-card--links" type="button">
+            <span class="summary-card__icon" aria-hidden="true">🔗</span>
+            <span class="summary-card__body">
+              <span class="summary-card__title">Open Link Explorer</span>
+              <span id="links-summary-meta" class="summary-card__meta">Gathering links…</span>
+            </span>
+          </button>
+        </section>
+        <section>
+          <h2 class="section-title">Hosting &amp; DNS</h2>
+          <button id="hosting-button" class="summary-card summary-card--hosting" type="button">
+            <span class="summary-card__icon" aria-hidden="true">🌐</span>
+            <span class="summary-card__body">
+              <span class="summary-card__title">View Hosting Details</span>
+              <span id="hosting-summary-meta" class="summary-card__meta">Gathering records…</span>
+            </span>
+          </button>
+        </section>
+        <section>
+          <h2 class="section-title">External Scripts</h2>
+          <div id="script-summary" class="summary-items"></div>
+        </section>
+        <section>
+          <h2 class="section-title">Cookies</h2>
+          <div id="cookie-summary" class="summary-items"></div>
+        </section>
+        <p id="status" class="status"></p>
+      </div>
+      <div id="detail-view" class="view">
+        <button id="back-button" class="back-button" type="button">Back</button>
+        <div class="detail-header">
+          <img id="detail-icon" class="detail-icon" src="assets/default.png" alt="" />
+          <div class="detail-heading">
+            <h2 id="detail-title" class="detail-title">Technology</h2>
+            <p id="detail-category" class="detail-category"></p>
+          </div>
+        </div>
+        <div id="detail-body" class="detail-body">
+          <p class="detail-placeholder">More insights for this technology coming soon.</p>
+        </div>
+      </div>
+      <div id="social-view" class="view">
+        <button id="social-back-button" class="back-button" type="button">Back</button>
+        <h2 class="panel-title">Social Sharing Preview</h2>
+        <div class="social-card">
+          <div class="social-card__media">
+            <img id="social-image" src="" alt="Social preview image" />
+            <div id="social-image-fallback" class="social-card__fallback">No image detected</div>
+          </div>
+          <div class="social-card__content">
+            <p id="social-site-name" class="social-card__site"></p>
+            <h2 id="social-title" class="social-card__title"></h2>
+            <p id="social-description" class="social-card__description"></p>
+          </div>
+        </div>
+      </div>
+      <div id="sitemap-view" class="view">
+        <button id="sitemap-back-button" class="back-button" type="button">Back</button>
+        <h2 class="panel-title">Sitemap Explorer</h2>
+        <div class="sitemap-panel">
+          <p id="sitemap-overview" class="sitemap-overview">Gathering sitemap data…</p>
+          <div id="sitemap-tree" class="sitemap-tree"></div>
+        </div>
+      </div>
+      <div id="links-view" class="view">
+        <button id="links-back-button" class="back-button" type="button">Back</button>
+        <h2 class="panel-title">Page Links</h2>
+        <div class="links-panel">
+          <section>
+            <h3 class="links-heading">Internal Links</h3>
+            <ul id="internal-links-list" class="links-list"></ul>
+          </section>
+          <section>
+            <h3 class="links-heading">External Links</h3>
+            <ul id="external-links-list" class="links-list"></ul>
+          </section>
+        </div>
+      </div>
+      <div id="hosting-view" class="view">
+        <button id="hosting-back-button" class="back-button" type="button">Back</button>
+        <h2 class="panel-title">Hosting &amp; DNS</h2>
+        <div class="hosting-panel">
+          <section>
+            <h3 class="links-heading">Provider</h3>
+            <p id="hosting-overview" class="detail-description">Gathering hosting data…</p>
+          </section>
+          <section>
+            <h3 class="links-heading">CNAME</h3>
+            <p id="hosting-cname" class="detail-placeholder">Checking CNAME records…</p>
+          </section>
+          <section>
+            <h3 class="links-heading">IP Addresses</h3>
+            <ul id="hosting-ip-list" class="links-list"></ul>
+          </section>
+          <section>
+            <h3 class="links-heading">Raw Records</h3>
+            <ul id="hosting-raw-list" class="links-list"></ul>
+          </section>
+        </div>
+      </div>
+      <footer class="footer-credit">
+        Designed and developed by
+        <a href="https://duffisberg.com" target="_blank" rel="noreferrer noopener">Duff Isberg</a>
+      </footer>
+    </main>
+    <script src="detect.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
